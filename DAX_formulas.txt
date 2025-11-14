@@ -1,0 +1,52 @@
+DAX Formulas for All KPIs + Tickers 
+
+
+Basic Measures
+
+YoY Profit = ([YTD Profit] - [PYTD Profit])/[PYTD Profit]
+YoY Qty = ([YTD Quantity] - [PYTD Quantity])/[PYTD Quantity]
+YoY Sales = ([YTD Sales] - [PYTD Sales])/[PYTD Sales]
+YoY Profit Margin = ([YTD Profit Margin] - [PYTD Profit Margin])/[PYTD Profit Margin]
+
+YTD Concatenated Qty = CONCATENATE("#", FORMAT([YTD Quantity]/1000,"0.0 K"))
+YTD Profit = TOTALYTD(SUM(ecommerce_data[profit_per_order]), Calender[Date])
+YTD Profit Margin = TOTALYTD([Profit Margin], Calender[Date])
+YTD Quantity = TOTALYTD(SUM(ecommerce_data[order_quantity]), Calender[Date])
+YTD Sales = TOTALYTD(SUM(ecommerce_data[sales_per_order]), Calender[Date])
+
+Profit Colour = IF([YoY Profit]>0, "Green", "Red")
+
+Profit Icon = VAR postive_icon = UNICHAR(9650)
+VAR negative_icon = UNICHAR(9660)
+VAR result = IF([YoY Profit]>0, postive_icon, negative_icon)
+RETURN result
+
+Profit Icon Colour = IF([YoY Profit]>0, "Green", "Red")
+Profit Margin = SUM(ecommerce_data[profit_per_order])/SUM(ecommerce_data[sales_per_order])
+Profit Margin Colour = IF([YoY Profit Margin]>0, "Green", "Red")
+
+Profit Margin Icon = VAR postive_icon = UNICHAR(9650)
+VAR negative_icon = UNICHAR(9660)
+VAR result = IF([YoY Profit Margin]>0, postive_icon, negative_icon)
+RETURN result
+
+Profit Margin Icon Colour = IF([YoY Profit Margin]>0, "Green", "Red")
+PYTD Profit = CALCULATE(SUM(ecommerce_data[profit_per_order]),DATESYTD(SAMEPERIODLASTYEAR(Calender[Date])))
+PYTD Profit Margin = CALCULATE([Profit Margin],DATESYTD(SAMEPERIODLASTYEAR(Calender[Date])))
+PYTD Quantity = CALCULATE(SUM(ecommerce_data[order_quantity]),DATESYTD(SAMEPERIODLASTYEAR(Calender[Date])))
+PYTD Sales = CALCULATE(SUM(ecommerce_data[sales_per_order]),DATESYTD(SAMEPERIODLASTYEAR(Calender[Date])))
+Qty Colour = IF([YoY Qty]>0, "Green", "Red")
+
+Qty Icon = VAR postive_icon = UNICHAR(9650)
+VAR negative_icon = UNICHAR(9660)
+VAR result = IF([YoY Qty]>0, postive_icon, negative_icon)
+RETURN result
+
+Qty Icon Colour = IF([YoY Qty]>0, "Green", "Red")
+Sales Colour = IF([YoY Sales]>0, "Green", "Red")
+Sales Icon Colour = IF([YoY Sales]>0, "Green", "Red")
+
+Trend = VAR postive_icon = UNICHAR(9650)
+VAR negative_icon = UNICHAR(9660)
+VAR result = IF([YoY Sales]>0, postive_icon, negative_icon)
+RETURN result
